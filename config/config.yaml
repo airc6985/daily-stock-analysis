@@ -1,0 +1,95 @@
+# 大A股票分析配置文件
+
+# 数据源配置
+data_source:
+  primary: akshare  # 主要数据源: akshare, tushare, sina
+  tushare_token: ""  # Tushare API Token (可选)
+
+# 股票池配置
+stock_pool:
+  # 关注的股票列表 (股票代码)
+  watch_list:
+    - "000001"  # 平安银行
+    - "600519"  # 贵州茅台
+    - "000858"  # 五粮液
+    - "601318"  # 中国平安
+    - "000333"  # 美的集团
+  
+  # 或使用指数成分股
+  index_constituents:
+    enabled: true
+    indices:
+      - "000300"  # 沪深300
+      - "000905"  # 中证500
+      - "000852"  # 中证1000
+
+# 技术指标配置
+indicators:
+  ma:
+    periods: [5, 10, 20, 60, 120, 250]
+  macd:
+    fast: 12
+    slow: 26
+    signal: 9
+  kdj:
+    n: 9
+    m1: 3
+    m2: 3
+  rsi:
+    periods: [6, 12, 24]
+  boll:
+    period: 20
+    std_dev: 2
+
+# 选股策略配置
+strategies:
+  # 均线多头排列
+  ma_bullish:
+    enabled: true
+    ma_periods: [5, 10, 20, 60]
+  
+  # MACD金叉
+  macd_golden_cross:
+    enabled: true
+  
+  # KDJ超卖反弹
+  kdj_oversold:
+    enabled: true
+    oversold_level: 20
+  
+  # RSI超卖
+  rsi_oversold:
+    enabled: true
+    period: 6
+    oversold_level: 30
+
+# 报告配置
+report:
+  output_dir: "./output"
+  format:
+    - excel
+    - html
+  include_charts: true
+
+# 定时任务配置
+schedule:
+  # 每日分析时间 (A股收盘后)
+  daily_analysis: "15:30"
+  # 是否在周末运行
+  run_on_weekend: false
+
+# 通知配置 (可选)
+notification:
+  enabled: false
+  # 钉钉机器人
+  dingtalk:
+    webhook: ""
+  # 企业微信
+  wecom:
+    webhook: ""
+
+# 日志配置
+logging:
+  level: INFO
+  file: "./logs/analysis.log"
+  rotation: "10 MB"

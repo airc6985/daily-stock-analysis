@@ -1,0 +1,35 @@
+# 数据获取
+akshare>=1.12.0
+tushare>=1.3.0
+requests>=2.31.0
+
+# 数据处理
+pandas>=2.0.0
+numpy>=1.24.0
+
+# 技术分析
+ta-lib>=0.4.28
+pandas-ta>=0.3.14b
+
+# 可视化
+matplotlib>=3.7.0
+mplfinance>=2.12.0
+plotly>=5.18.0
+
+# 定时任务
+schedule>=1.2.0
+apscheduler>=3.10.0
+
+# 配置管理
+pyyaml>=6.0
+python-dotenv>=1.0.0
+
+# 日志
+loguru>=0.7.0
+
+# 报告生成
+jinja2>=3.1.0
+openpyxl>=3.1.0
+
+# 通知推送 (可选)
+dingtalk-sdk>=1.0.0
